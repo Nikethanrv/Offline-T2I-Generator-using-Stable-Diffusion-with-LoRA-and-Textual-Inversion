@@ -1,0 +1,27 @@
+{
+    "image_0": {
+        "prompt": "a photorealistic portrait of an ancient warrior queen",
+        "time_s": 78.51,
+        "peak_vram_mb": 3683.71
+    },
+    "image_1": {
+        "prompt": "a synthwave painting of a retro-futuristic city with flying cars",
+        "time_s": 78.18,
+        "peak_vram_mb": 3683.71
+    },
+    "image_2": {
+        "prompt": "concept art of a mysterious, glowing mushroom forest...",
+        "time_s": 77.26,
+        "peak_vram_mb": 3683.71
+    },
+    "image_3": {
+        "prompt": "a high-quality photograph of a delicious hamburger on a wooden table",
+        "time_s": 78.60,
+        "peak_vram_mb": 3683.71
+    },
+    "image_4": {
+        "prompt": "an abstract painting representing the feeling of joy, vibrant colors",
+        "time_s": 79.49,
+        "peak_vram_mb": 3683.71
+    }
+}
