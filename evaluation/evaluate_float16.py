@@ -1,11 +1,8 @@
-# evaluate.py (with LoRA comparison)
 import os
 import torch
 from PIL import Image
 from tqdm import tqdm
-import time  # Make sure time is imported
-
-# --- Your Project's Engine ---
+import time
 from stable_diffusion_engine3 import StableDiffusionEngine
 
 # --- Baseline Model Logic ---
@@ -20,14 +17,13 @@ from torchmetrics.image import StructuralSimilarityIndexMeasure
 def run_baseline(prompt, seed, device="cuda"):
     """Generates an image using the standard baseline pipeline and reports performance."""
     model_id = "sd-legacy/stable-diffusion-v1-5"
-    lora_path = "../lora/0mib3(gut auf 1).safetensors"
+
     # Reset stats and start timer
     torch.cuda.reset_peak_memory_stats(device)
     start_time = time.time()
 
-    pipe = StableDiffusionPipeline.from_pretrained(model_id, torch_dtype=torch.float32, safety_checker=None)
-    pipe.to(device)
-    pipe.load_lora_weights(lora_path)
+    pipe = StableDiffusionPipeline.from_pretrained(model_id, torch_dtype=torch.float16, safety_checker=None)
+    pipe = pipe.to(device)
 
     generator = torch.Generator(device).manual_seed(seed)
     with torch.no_grad():
@@ -94,23 +90,20 @@ def main():
     seed = 42
     num_steps = 50
 
-    output_dir_mine = "results/control_experiment_3/my_engine"
-    output_dir_baseline = "results/control_experiment_3/baseline"
+    output_dir_mine = "../results/control_experiment_2/custom_engine"
+    output_dir_baseline = "../results/control_experiment_2/baseline"
     os.makedirs(output_dir_mine, exist_ok=True)
     os.makedirs(output_dir_baseline, exist_ok=True)
 
     my_engine = StableDiffusionEngine()
     my_engine.clear_enhancements()
 
-    lora_path = "../lora/0mib3(gut auf 1).safetensors"
-
-    # --- IMAGE GENERATION (My Engine) ---
+    # --- IMAGE GENERATION (Custom Engine) ---
     print("--- Generating images with YOUR engine ---")
     my_engine_times = []
     my_engine_vrams = []
     for i, prompt in enumerate(tqdm(test_prompts, desc="My Engine")):
-        my_engine.set_lora(lora_path=lora_path, alpha=1.0)
-        image, metadata = my_engine.generate_image(prompt=prompt+" in the style of 0mib", seed=seed, num_inference_steps=num_steps)
+        image, metadata = my_engine.generate_image(prompt=prompt, seed=seed, num_inference_steps=num_steps)
         if image:
             my_engine_times.append(metadata.get('inference_time', 0))
             my_engine_vrams.append(metadata.get('peak_vram_mb', 0))
@@ -120,18 +113,33 @@ def main():
     print("\n--- Generating images with BASELINE engine ---")
     baseline_times = []
     baseline_vrams = []
+    baseline_failed = False
     for i, prompt in enumerate(tqdm(test_prompts, desc="Baseline Engine")):
-        image, inf_time, vram_mb = run_baseline(prompt, seed=seed)
-        if image:
-            baseline_times.append(inf_time)
-            baseline_vrams.append(vram_mb)
-            image.save(os.path.join(output_dir_baseline, f"image_{i}.png"))
+        try:
+            image, inf_time, vram_mb = run_baseline(prompt, seed=seed)
+            if image:
+                baseline_times.append(inf_time)
+                baseline_vrams.append(vram_mb)
+                image.save(os.path.join(output_dir_baseline, f"image_{i}.png"))
+        except RuntimeError as e:
+            if "CUDA out of memory" in str(e):
+                print(f"\n--- OOM ERROR DETECTED ---")
+                print(f"Baseline failed on prompt {i+1} with CUDA out of memmory")
+                baseline_failed = True
+                break
+            else:
+                print(f"An unexpected error occurred: {e}")
+                baseline_failed = True
+                break
 
     # --- METRIC CALCULATION ---
     print("\n--- Calculating Metrics ---")
 
     clip_score_mine = calculate_average_clip_score(output_dir_mine, test_prompts)
-    clip_score_baseline = calculate_average_clip_score(output_dir_baseline, test_prompts)
+
+    clip_score_baseline = 0.0
+    if not baseline_failed:
+        clip_score_baseline = calculate_average_clip_score(output_dir_baseline, test_prompts)
 
     ssim_score = test_reproducibility(my_engine, "a test prompt for reproducibility", seed=seed)
 
@@ -144,20 +152,31 @@ def main():
     print("\n\n--- EVALUATION REPORT ---")
     print("---------------------------------")
     print("PERFORMANCE METRICS:")
-    print(f"Avg. Inference Time (Your Engine): {avg_time_mine:.2f}s")
-    print(f"Avg. Inference Time (Baseline):    {avg_time_baseline:.2f}s")
-    print(f"Peak VRAM Usage (Your Engine):     {peak_vram_mine:.2f} MB")
-    print(f"Peak VRAM Usage (Baseline):        {peak_vram_baseline:.2f} MB")
+    print(f"Avg. Inference Time (Custom Engine): {avg_time_mine:.2f}s")
+    print(f"Peak VRAM Usage (Custom Engine):     {peak_vram_mine:.2f} MB")
+
+    if baseline_failed:
+        print(f"Avg. Inference Time (Baseline):   N/A (Crashed with OOM)")
+        print(f"Peak VRAM Usage (Baseline):       N/A (Crashed with OOM)")
+    else:
+        print(f"Avg. Inference Time (Baseline):    {avg_time_baseline:.2f}s")
+        print(f"Peak VRAM Usage (Baseline):        {peak_vram_baseline:.2f} MB")
     print("---------------------------------")
     print("QUALITY METRICS:")
-    print(f"CLIP Score (Your Engine):   {clip_score_mine:.4f} (Higher is better)")
-    print(f"CLIP Score (Baseline):      {clip_score_baseline:.4f}")
+    print(f"CLIP Score (Custom Engine):   {clip_score_mine:.4f} (Higher is better)")
+
+    if baseline_failed:
+        print(f"CLIP Score (Baseline):      N/A (Crashed with OOM)")
+    else:
+        print(f"CLIP Score (Baseline):      {clip_score_baseline:.4f}")
+
     print(f"Reproducibility (SSIM):     {ssim_score:.4f} (Should be 1.0)")
     print("---------------------------------")
-    print("For FID Score, please run the following command in your terminal:")
-    print("pip install torch-fidelity")
-    print(f"fidelity --gpu 0 --fid --input1 {output_dir_mine} --input2 {output_dir_baseline}")
-    print("---------------------------------")
+    if not baseline_failed:
+        print("For FID Score, please run the following command in your terminal:")
+        print("pip install torch-fidelity")
+        print(f"fidelity --gpu 0 --fid --input1 {output_dir_mine} --input2 {output_dir_baseline}")
+        print("---------------------------------")
 
 
 if __name__ == "__main__":

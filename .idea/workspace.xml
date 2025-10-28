@@ -4,34 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="29d18d38-45d9-428e-a790-339a4bec8704" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/stableDiffusion.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/evaluation/evaluate_2.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/evaluation/evaluate_3.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/interface.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/not_working/generate_lora2.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/not_working/generate_turbo.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/results/control_experiment_1/my_engine_outputs/custom_engine_summary.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/results/control_experiment_2/baseline_outputs/baseline_summary.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/results/control_experiment_2/my_engine_outputs/custom_engine_summary.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/stable_diffusion_engine.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/stable_diffusion_engine2.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/stable_diffusion_engine3.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/working/engine.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/working/evaluate.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/working/generate.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/working/generate_lora.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/working/generate_lora3.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/working/generate_lora4.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/working/generate_stable.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/working/lora_and_textualInversion.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/working/main.py" afterDir="false" />
+    <list default="true" id="29d18d38-45d9-428e-a790-339a4bec8704" name="Changes" comment="Initial commit">
+      <change afterPath="$PROJECT_DIR$/results/control_experiment_1/summary.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/results/control_experiment_2/summary.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/evaluation/evaluate_2.py" beforeDir="false" afterPath="$PROJECT_DIR$/evaluation/evaluate_float16.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/evaluation/evaluate_3.py" beforeDir="false" afterPath="$PROJECT_DIR$/evaluation/evaluate_sequential_cpu_offload.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/control_experiment_1/my_engine_outputs/custom_engine_summary.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/control_experiment_2/baseline_outputs/baseline_summary.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/control_experiment_2/my_engine_outputs/custom_engine_summary.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/stable_diffusion_engine3.py" beforeDir="false" afterPath="$PROJECT_DIR$/stable_diffusion_engine3.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/working/evaluate.py" beforeDir="false" afterPath="$PROJECT_DIR$/working/evaluate_float32.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +29,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectColorInfo">{
@@ -67,6 +55,9 @@
     &quot;Python.evaluate.executor&quot;: &quot;Run&quot;,
     &quot;Python.evaluate_3.executor&quot;: &quot;Run&quot;,
     &quot;Python.evaluate_diffusers_offloading.executor&quot;: &quot;Run&quot;,
+    &quot;Python.evaluate_float16 (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.evaluate_float16.executor&quot;: &quot;Run&quot;,
+    &quot;Python.evaluate_float32.executor&quot;: &quot;Run&quot;,
     &quot;Python.generate_lora2.executor&quot;: &quot;Run&quot;,
     &quot;Python.generate_optimized.executor&quot;: &quot;Run&quot;,
     &quot;Python.interface.executor&quot;: &quot;Run&quot;,
@@ -77,7 +68,7 @@
     &quot;Python.stable_diffusion_engine2.executor&quot;: &quot;Debug&quot;,
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;last_opened_file_path&quot;: &quot;E:/MCA/2025 - 2026/FALL/Review 2/stableDiffusion/results/control_experiment_3/baseline_outputs&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
@@ -91,11 +82,11 @@
       <recent name="E:\MCA\2025 - 2026\FALL\Review 2\stableDiffusion\results\control_experiment_2\my_engine_outputs" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\MCA\2025 - 2026\FALL\Review 2\stableDiffusion\evaluation" />
       <recent name="E:\MCA\2025 - 2026\FALL\Review 2\stableDiffusion\results\control_experiment_3\my_engine_outputs" />
       <recent name="E:\MCA\2025 - 2026\FALL\Review 2\stableDiffusion\results" />
       <recent name="E:\MCA\2025 - 2026\FALL\Review 2\stableDiffusion\assets" />
       <recent name="E:\MCA\2025 - 2026\FALL\Review 2\stableDiffusion\working" />
-      <recent name="E:\MCA\2025 - 2026\FALL\Review 2\stableDiffusion\not_working" />
     </key>
   </component>
   <component name="RunManager" selected="Python.main">
@@ -121,7 +112,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="evaluate_2" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="evaluate_float16 (1)" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="stableDiffusion" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -130,11 +121,11 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/evaluation" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="E:\MCA\2025 - 2026\FALL\Review 2\stableDiffusion\evaluation\evaluate_2.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/evaluation/evaluate_float16.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -143,7 +134,7 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="generate_optimized" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="evaluate_float16" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="stableDiffusion" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -156,7 +147,29 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/generate_optimized.py" />
+      <option name="SCRIPT_NAME" value="E:\MCA\2025 - 2026\FALL\Review 2\stableDiffusion\evaluation\evaluate_float16.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="evaluate_float32" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="stableDiffusion" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/working" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/working/evaluate_float32.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -211,10 +224,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.evaluate_2" />
+        <item itemvalue="Python.evaluate_float16 (1)" />
+        <item itemvalue="Python.evaluate_float32" />
+        <item itemvalue="Python.evaluate_float16" />
         <item itemvalue="Python.interface" />
         <item itemvalue="Python.debugger" />
-        <item itemvalue="Python.generate_optimized" />
       </list>
     </recent_temporary>
   </component>
@@ -234,6 +248,15 @@
       <option name="presentableId" value="Default" />
       <updated>1758529344189</updated>
     </task>
+    <task id="LOCAL-00001" summary="Initial commit">
+      <option name="closed" value="true" />
+      <created>1761306331119</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1761306331119</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -246,5 +269,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="Initial commit" />
   </component>
 </project>

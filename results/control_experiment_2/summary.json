@@ -1,0 +1,40 @@
+{
+  "experiment_name": "Test 2: Naive float16 Baseline vs. Custom Engine",
+  "test_setup": "Intel I5 10th gen, 8GB RAM, NVIDIA GTX 1650 4GB VRAM",
+  "date": "2025-10-28",
+  "settings": {
+    "seed": 42,
+    "steps": 50,
+    "model": "sd-legacy/stable-diffusion-v1-5",
+    "test_prompts": [
+      "a photorealistic portrait of an ancient warrior queen",
+      "a synthwave painting of a retro-futuristic city with flying cars",
+      "concept art of a mysterious, glowing mushroom forest at night, cinematic lighting",
+      "a high-quality photograph of a delicious hamburger on a wooden table",
+      "an abstract painting representing the feeling of joy, vibrant colors"
+    ]
+  },
+  "results": {
+    "custom_engine": {
+      "dtype": "float32",
+      "stability": "5/5 runs succeeded",
+      "avg_time_s": 80.86,
+      "peak_vram_mb": 3683.71,
+      "all_times_s": [126.97, 70.48, 71.83, 67.15, 67.87],
+      "all_peak_vram_mb": [3683.71, 3683.71, 3683.71, 3683.71, 3683.71],
+      "clip_score": 35.9686,
+      "reproducibility_ssim": 1.0
+    },
+    "baseline_naive_float16": {
+      "dtype": "float16",
+      "stability": "5/5 runs succeeded",
+      "avg_time_s": 241.65,
+      "peak_vram_mb": 2675.20,
+      "all_times_s": [245.75, 237.23, 239.23, 238.16, 247.86],
+      "all_peak_vram_mb": [2675.20, 2675.20, 2675.20, 2675.20, 2675.20],
+      "clip_score": 19.9486
+    },
+    "fid_score": 658.4514
+  },
+  "notes": "Test 2: The naive float16 baseline is unviable. It produced black images on all 5 runs, resulting in a total quality collapse. This is confirmed by the 19.94 CLIP score and 658.45 FID score. Despite using less VRAM, it was also 3x slower than the float32 custom engine."
+}

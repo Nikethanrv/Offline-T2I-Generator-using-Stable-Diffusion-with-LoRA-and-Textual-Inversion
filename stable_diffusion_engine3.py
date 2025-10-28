@@ -685,6 +685,7 @@ class StableDiffusionEngine:
         try:
             # --- STEP 1: TEXT ENCODING ---
             print("Step 1: Loading Text Encoder...")
+            step1_start = time.time()
             tokenizer = CLIPTokenizer.from_pretrained(self.model_id, subfolder="tokenizer")
             text_encoder = CLIPTextModel.from_pretrained(
                 self.model_id, subfolder="text_encoder", torch_dtype=self.dtype
@@ -804,6 +805,7 @@ class StableDiffusionEngine:
             # Unload text encoder immediately
             del text_encoder, tokenizer
             torch.cuda.empty_cache()
+            step1_time = time.time() - step1_start
             print("Step 1: Complete.")
 
             if stop_flag and stop_flag():
@@ -813,6 +815,7 @@ class StableDiffusionEngine:
 
             # --- STEP 2: IMAGE DENOISING (UNET) ---
             print("\nStep 2: Loading UNet...")
+            step2_start = time.time()
             unet = UNet2DConditionModel.from_pretrained(
                 self.model_id, subfolder="unet", torch_dtype=self.dtype
             ).to(self.device)
@@ -909,6 +912,7 @@ class StableDiffusionEngine:
             # Unload UNet immediately
             del unet, scheduler
             torch.cuda.empty_cache()
+            step2_time = time.time() - step2_start
             print("Step 2: Complete.")
 
             if stop_flag and stop_flag():
@@ -918,6 +922,7 @@ class StableDiffusionEngine:
 
             # --- STEP 3: IMAGE DECODING (VAE) ---
             print("\nStep 3: Loading VAE...")
+            step3_start = time.time()
             vae = AutoencoderKL.from_pretrained(
                 self.model_id, subfolder="vae", torch_dtype=self.dtype
             ).to(self.device)
@@ -931,6 +936,7 @@ class StableDiffusionEngine:
             # Unload VAE immediately
             del vae
             torch.cuda.empty_cache()
+            step3_time = time.time() - step3_start
             print("Step 3: Complete.")
 
             # Post-process image
@@ -971,7 +977,11 @@ class StableDiffusionEngine:
 
             print(f"\n--- Final Performance Report ---")
             print(f"Inference Time: {self.last_inference_time:.2f} seconds")
+            print(f"   - Text Encoding (Load+Run): {step1_time:.2f}s")
+            print(f"   - UNet Denoising (Load+Run): {step2_time:.2f}s")
+            print(f"   - VAE Decoding (Load+Run): {step3_time:.2f}s")
             print(f"Peak VRAM Usage: {self.peak_vram_usage:.2f} MB")
+
             if self.current_lora_path:
                 print(f"LoRA Status: {'Applied' if (te_lora_applied or unet_lora_applied) else 'Failed'}")
             if self.current_ti_path:

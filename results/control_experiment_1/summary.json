@@ -1,0 +1,38 @@
+{
+  "experiment_name": "Test 1: Naive float32 Baseline vs. Custom Engine",
+  "test_setup": "Intel I5 10th gen, 8GB RAM, NVIDIA GTX 1650 4GB VRAM",
+  "date": "2025-10-28",
+  "settings": {
+    "seed": 42,
+    "steps": 50,
+    "model": "sd-legacy/stable-diffusion-v1-5",
+    "test_prompts": [
+      "a photorealistic portrait of an ancient warrior queen",
+      "a synthwave painting of a retro-futuristic city with flying cars",
+      "concept art of a mysterious, glowing mushroom forest at night, cinematic lighting",
+      "a high-quality photograph of a delicious hamburger on a wooden table",
+      "an abstract painting representing the feeling of joy, vibrant colors"
+    ]
+  },
+  "results": {
+    "custom_engine": {
+      "stability": "5/5 runs succeeded",
+      "avg_time_s": 71.75,
+      "peak_vram_mb": 3683.71,
+      "all_times_s": [70.06, 73.36, 70.72, 72.36, 72.24],
+      "all_peak_vram_mb": [3683.71, 3683.71, 3683.71, 3683.71, 3683.71],
+      "clip_score": 35.9685,
+      "reproducibility_ssim": 1.0
+    },
+    "baseline_naive_float32": {
+      "stability": "5/5 runs succeeded",
+      "avg_time_s": 840.53,
+      "peak_vram_mb": 4870.82,
+      "all_times_s": [861.14, 858.45, 831.82, 831.98, 819.25],
+      "all_peak_vram_mb": [4870.82, 4870.82, 4870.82, 4870.82, 4870.82],
+      "clip_score": 35.9686
+    },
+    "fid_score": 0.0
+  },
+  "notes": "Test 1: Baseline VRAM (4870MB) exceeded 4GB physical VRAM, forcing use of slow shared memory. This caused a catastrophic performance collapse, making the custom engine 11.7x faster. FID test returned effective 0.0, confirming identical output quality."
+}
